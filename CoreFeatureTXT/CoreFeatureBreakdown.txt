@@ -1,0 +1,92 @@
+﻿Core Feature Breakdown
+
+
+#Feature/Description.1
+
+User Registration & Login - Users should be able to create an account, log in securely, and log out.
+
+#Feature/Description.2
+
+User Profile Page - After login, users can create/update a profile with a bio, location, and list of skills they can teach or want to learn.
+
+#Feature/Description.3
+
+Skill Listing - A user can add skills under two categories: "I Can Teach" and "I Want to Learn".
+
+#Feature/Description.4
+
+Browse/Search Users - Ability to browse users or filter by skill, so users can find good matches.
+
+#Feature/Description.5
+
+Skill Swap Requests - Users can request a skill swap (e.g., "I’ll teach you Photoshop, if you teach me Piano").
+
+
+
+
+Main entities need for SkillSwap:
+
+User - Represents a registered user (Name, Email, Bio, etc.).
+Skill - List of possible skills (e.g., Guitar, C#, Cooking).
+UserSkill - A join table linking users to skills with a flag like CanTeach or WantsToLearn.
+SwapRequest - Represents a request between two users to exchange skills.
+
+
+Migration :
+Remove-Migration -Project SkillSwap.Data -StartupProject SkillSwap.WebApp
+Add-Migration InitialCreate -Project SkillSwap.Data -StartupProject SkillSwap.WebApp
+Update-Database -Project SkillSwap.Data -StartupProject SkillSwap.WebApp
+
+#
+
+Seed Initial Data (Optional but highly recommended)
+This helps test the app with some ready-to-go users and skills.
+Seeding in OnModelCreating
+In your SkillSwapDbContext.cs, update OnModelCreating see this: protected override void OnModelCreating(ModelBuilder modelBuilder)
+
+#
+
+CRUD Operations.
+
+Skill - List, Create, Edit, Delete Skills.
+User - (Optional -- usually Registration handels this).
+UserSkill - link Skills to User (a bit more advanced).
+SwapRequest - Create/accept/Reject swap request(later).1
+
+
+#
+ 
+Scaffold/Entityes -- Skill, SwapRequest, User, UserSkill.-- with views.
+
+#
+
+
+
+#
+
+Refine SwapRequest Logic:
+Enable --- Users to send swap request from a user's profile.
+           Recipients to Accept or Reject the request.
+           Only logged-in users can create/view their own requests.
+
+Display Skills as "Can Teach" and "Wants to learn."
+in User details.profile views, show;
+            Skills the user can teach.
+            Skills the user wants to learn.
+
+Connect Logged-in User Functionality (Optional if not using Auth yet).
+            Fro now, we can simulate a logged-in users using ASP.NET Identity.
+
+Add Buttons for "Request Skill Swap"
+From a user profile(not your own), allow clicking a button:
+            "Request Skill Swap" -> Go to SwapRequest/Create prefilled with current
+            user as FromUserId and target user as ToUserId. 
+
+#
+
+#
+
+ USer-specific filtering(so users only see their own relevant swap requests).
+ Accept/Reject actions via custom buttons and controller endpoints.
+
+#
